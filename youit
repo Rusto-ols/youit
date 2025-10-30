@@ -1,0 +1,26 @@
+word = "youit"
+t = int(input())
+
+for _ in range(t):
+    sentence = input().strip()
+    max_count = 0
+    count = 0
+    forward = 0
+
+    for i in range(len(sentence)):
+        if sentence[i] == word[forward]:
+            count += 1
+            forward = (forward + 1) % len(word)
+            if count > max_count:
+                max_count = count
+        else:
+            if sentence[i] == 'y':
+                count = 1
+                forward = 1
+                if count > max_count:
+                    max_count = count
+            else:
+                count = 0
+                forward = 0
+
+    print(max_count)
